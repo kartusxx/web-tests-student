@@ -67,6 +67,28 @@ npm run report
 
 Все пять TODO относятся к одному тесту. Локаторы найдите самостоятельно в DevTools. Подробности и критерии готовности — в [задании первой практики](docs/01-first-test.md).
 
+## Вторая практика
+
+## Структура
+
+- `pages/` — Page Object: BasePage, MainPage, LoginPopupPage, ProfilePage
+- `helpers/auth.js` — вход через API и запись сессии в localStorage
+- `fixtures/auth.fixture.js` — фикстура `authedPage`
+- `configs/environment.js` — baseURL и `loadCredentials()`
+- `tests/practice/login.spec.js` — тесты практики
+
+## Подготовка
+
+npm ci
+npx playwright install chromium
+cp .env.example .env   # заполнить E2E_USER_EMAIL и E2E_USER_PASSWORD
+
+## Запуск
+
+npm test -- tests/practice
+npm test -- tests/practice --repeat-each=3
+npm run report
+
 ## Сохранение работы
 
 После выполнения задания проверьте состав изменений, создайте коммит и отправьте его в свой форк:
