@@ -71,23 +71,23 @@ npm run report
 
 ## Структура
 
-- `pages/` — Page Object: BasePage, MainPage, LoginPopupPage, ProfilePage
-- `helpers/auth.js` — вход через API и запись сессии в localStorage
-- `fixtures/auth.fixture.js` — фикстура `authedPage`
-- `configs/environment.js` — baseURL и `loadCredentials()`
-- `tests/practice/login.spec.js` — тесты практики
+- `pages/`: Page Object (BasePage, MainPage, LoginPopupPage, ProfilePage)
+- `helpers/auth.js`: вход через API и запись сессии в localStorage
+- `fixtures/auth.fixture.js`: фикстура `authedPage`
+- `configs/environment.js`: baseURL и `loadCredentials()`
+- `tests/practice/login.spec.js`: тесты практики
 
 ## Подготовка
 
-npm ci
-npx playwright install chromium
-cp .env.example .env   # заполнить E2E_USER_EMAIL и E2E_USER_PASSWORD
+    npm ci
+    npx playwright install chromium
+    cp .env.example .env   # заполнить E2E_USER_EMAIL и E2E_USER_PASSWORD
 
 ## Запуск
 
-npm test -- tests/practice
-npm test -- tests/practice --repeat-each=3
-npm run report
+    npm test -- tests/practice
+    npm test -- tests/practice --repeat-each=3
+    npm run report
 
 ## Сохранение работы
 

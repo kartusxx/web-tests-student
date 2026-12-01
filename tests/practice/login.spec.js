@@ -35,3 +35,17 @@ test('вход через API: в профиле виден email аккаунт
   // Assert
   await expect(profilePage.emailValue(email)).toBeVisible();
 });
+
+test('переход к регистрации из формы входа', async ({ page }) => {
+  // Arrange
+  const mainPage = new MainPage(page);
+  const loginPopup = new LoginPopupPage(page);
+  await mainPage.open();
+  await mainPage.openLogin();
+
+  // Act
+  await loginPopup.openRegistration();
+
+  // Assert
+  await expect(page.locator('[data-marker="register-header"]')).toBeVisible();
+});
