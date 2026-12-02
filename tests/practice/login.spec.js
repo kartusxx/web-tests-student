@@ -5,22 +5,18 @@ import { LoginPopupPage } from '../../pages/loginPopupPage.js';
 import { ProfilePage } from '../../pages/profilePage.js';
 
 test('пустая форма показывает ошибки email и пароля', async ({ page }) => {
-  // 1. открыть главную
-  await page.goto('/');
+  // Arrange
+  const mainPage = new MainPage(page);
+  const loginPopup = new LoginPopupPage(page);
+  await mainPage.open();
 
-  // 2. открыть попап входа
-  await page.locator('[data-marker="login-button-desktop"]').click();
+  // Act
+  await mainPage.openLogin();
+  await loginPopup.submit();
 
-  // 3. отправить пустую форму
-  await page.locator('[data-marker="login-submit-button"]').click();
-
-  // 4. проверить ошибку Email
-  const emailError = page.locator('[data-marker="email-error"]');
-  await expect(emailError).toHaveText('Email обязателен');
-
-  // 5. проверить ошибку пароля
-  const passError = page.locator('[data-marker="password-error"]');
-  await expect(passError).toHaveText('Пароль обязателен');
+  // Assert
+  await expect(loginPopup.emailError).toHaveText('Email обязателен');
+  await expect(loginPopup.passwordError).toHaveText('Пароль обязателен');
 });
 
 test('вход через API: в профиле виден email аккаунта', async ({ authedPage }) => {
